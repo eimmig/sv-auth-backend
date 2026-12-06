@@ -86,6 +86,9 @@ Uma feature deste serviço só está `done` quando (done only when):
       `Accept-Language` em pelo menos um teste).
 - [ ] `Delivery Reviewer`, `Test Suite Auditor` e `Persistence Auditor` rodados contra a feature
       (ver `../../docs/AGENT-SKILLS.md`).
+- [ ] Revisão de segurança (skill `security-review`) rodada contra a branch da story antes do
+      merge em `develop`: achado alto ou crítico corrigido na própria feature, os demais viram
+      feature no backlog (ver `../../docs/habilidades-do-agente.md`, "Revisão de segurança").
 - [ ] Vault (`docs/`) revisado (item de checklist obrigatório na última subtask, ver `CLAUDE.md`
       da raiz seção "Feature se quebra em subtasks"): alguma descoberta desta feature sem nota
       correspondente foi atualizada/criada no mesmo commit.

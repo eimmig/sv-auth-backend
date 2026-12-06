@@ -1956,6 +1956,47 @@
       ],
       "jira": "SV-868",
       "evidence": "Entregue em 2026-11-16 (feature/SV-868, PR #102). DELETE /api/v1/organization: admin obrigatorio (403 membro), bets e stats antes do auth, 502 organization-deletion-failed sem apagar nada no auth; drop do schema com Flyway clean e DELETE de telegram_link/pending_telegram_link por tenant_id. OrganizationControllerIntegrationTest (3) e RestClientDownstreamTenantDeletionTest (2). ./init.sh verde. Auto-revisao (Delivery Reviewer, Test Suite Auditor e Persistence Auditor em modo curto, independencia reduzida)."
+    },
+    {
+      "id": "feat-028",
+      "name": "Envio de e-mail e recuperacao de senha",
+      "goal": "Quem esquece a senha recupera o acesso sozinho por e-mail.",
+      "scope": "Porta de envio de e-mail (provedor a decidir com o usuario) com SPF/DKIM no dominio; pedido de recuperacao com resposta igual para e-mail existente ou nao; token de uso unico com validade curta, guardado como hash; redefinicao limpa mustChangePassword; mensagens nos tres idiomas.",
+      "description": "Levantamento de lacunas para virar produto (2026-12-05). Lacuna 4: nenhum servico envia e-mail; quem esquece a senha depende do admin, e o unico admin depende do operador.",
+      "dependencies": [],
+      "plan_review": "",
+      "status": "not-started",
+      "subtasks": [],
+      "jira": "",
+      "evidence": ""
+    },
+    {
+      "id": "feat-029",
+      "name": "Sessao revogavel: logout, refresh e revogacao",
+      "goal": "Sair, trocar a senha ou ser desativado encerra a sessao no servidor na hora.",
+      "scope": "Logout no servidor; revogacao das sessoes ao trocar ou redefinir senha, desativar, rebaixar ou excluir usuario; token de acesso curto com refresh token rotativo; contrato de consulta de revogacao para o gateway.",
+      "description": "Levantamento de lacunas para virar produto (2026-12-05). Lacuna 7: PASETO de 8 h sem refresh e sem revogacao; usuario desativado continua com acesso ate o token expirar.",
+      "dependencies": [
+        "feat-028"
+      ],
+      "plan_review": "",
+      "status": "not-started",
+      "subtasks": [],
+      "jira": "",
+      "evidence": ""
+    },
+    {
+      "id": "feat-030",
+      "name": "Metricas Prometheus no auth-service",
+      "goal": "Expor latencia, erros e tentativas de login.",
+      "scope": "micrometer-registry-prometheus, endpoint de metricas fora do ingress publico; contador de login falho.",
+      "description": "Levantamento de lacunas para virar produto (2026-12-05). Lacuna 11.",
+      "dependencies": [],
+      "plan_review": "",
+      "status": "not-started",
+      "subtasks": [],
+      "jira": "",
+      "evidence": ""
     }
   ]
 }
